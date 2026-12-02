@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Exam results | OnlineCourse{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4 p-md-5">
+      <div class="alert alert-success text-center">
+        <h1 class="h2">Congratulations!</h1>
+        <p class="mb-0">You have successfully completed the mock exam.</p>
+      </div>
+      <div class="row text-center g-3 mb-4">
+        <div class="col-md-4"><div class="border rounded p-3"><div class="text-muted">Score</div><strong class="fs-3">{{ submission.score }} / {{ submission.total_questions }}</strong></div></div>
+        <div class="col-md-4"><div class="border rounded p-3"><div class="text-muted">Correct answers</div><strong class="fs-3">{{ submission.score }}</strong></div></div>
+        <div class="col-md-4"><div class="border rounded p-3"><div class="text-muted">Total questions</div><strong class="fs-3">{{ submission.total_questions }}</strong></div></div>
+      </div>
+      <h2 class="h4">Exam results</h2>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead><tr><th>Question ID</th><th>Your answer</th><th>Result</th></tr></thead>
+          <tbody>
+          {% for question_id, answer in submission.answers.items %}
+            <tr><td>{{ question_id }}</td><td>{{ answer.choice_text }}</td><td>{% if answer.correct %}<span class="text-success">Correct</span>{% else %}<span class="text-danger">Incorrect</span>{% endif %}</td></tr>
+          {% empty %}
+            <tr><td colspan="3">No answers were recorded.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
